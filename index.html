@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ТОВ «ГАЛВАПНО» — Відділ закупок (прототип)</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./styles.css">
+  <meta name="theme-color" content="#0E639C">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="brand">
+        <div class="logo-wrap"><img src="./assets/logo.png" alt="ГАЛВАПНО"></div>
+        <h1>ТОВ «ГАЛВАПНО» — Відділ закупок</h1>
+      </div>
+      <nav>
+        <div id="tab-request" class="tab" onclick="switchTab('request')">Створити заявку (Співробітник)</div>
+        <div id="tab-iya" class="tab" onclick="switchTab('iya')">Картка заявки (ИЯ)</div>
+        <div id="tab-buyer" class="tab" onclick="switchTab('buyer')">Пропозиції (Закупівельник)</div>
+        <div id="tab-iya-quote" class="tab" onclick="switchTab('iya-quote')">Погодження пропозиції (ИЯ)</div>
+        <div id="tab-cfo" class="tab" onclick="switchTab('cfo')">Оплата (Фіндир)</div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="content">
+    <!-- Requester view -->
+    <section id="view-request" class="view">
+      <div class="card">
+        <div class="section-title">Нова заявка</div>
+        <div class="grid">
+          <div class="col-6">
+            <label>Назва позиції</label>
+            <input type="text" placeholder="Паливний фільтр">
+          </div>
+          <div class="col-6">
+            <label>Каталожний номер (якщо є)</label>
+            <input type="text" placeholder="ABC-12345">
+          </div>
+          <div class="col-12">
+            <label>Для чого / де використовується</label>
+            <textarea placeholder="Для трактора X, техобслуговування"></textarea>
+          </div>
+          <div class="col-6">
+            <label>Модель техніки</label>
+            <input type="text" placeholder="Model X">
+          </div>
+          <div class="col-6">
+            <label>Серійний номер</label>
+            <input type="text" placeholder="SN-00001">
+          </div>
+          <div class="col-6">
+            <label>Оригінал чи допускається аналог</label>
+            <select>
+              <option value="ORIGINAL">Лише оригінал</option>
+              <option value="REPLICA_OK">Допускається аналог</option>
+            </select>
+          </div>
+          <div class="col-6">
+            <label>Терміновість</label>
+            <select>
+              <option>Низька</option>
+              <option>Середня</option>
+              <option>Висока</option>
+            </select>
+          </div>
+          <div class="col-6">
+            <label>Дедлайн (необов'язково)</label>
+            <input type="date">
+          </div>
+          <div class="col-6">
+            <label>Вкладення</label>
+            <input type="file" onchange="addFile(this, 'req-files')" />
+            <div id="req-files" class="file-list"></div>
+          </div>
+          <div class="col-12 row" style="margin-top:8px;">
+            <button class="btn primary" onclick="demoSubmit('Заявку відправлено ІЯ та закупівельнику (демо).')">Надіслати заявку</button>
+            <span class="muted">ПІБ і посада підтягнуться з профілю користувача після логіну.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- IYA first approval -->
+    <section id="view-iya" class="view" style="display:none;">
+      <div class="card">
+        <div class="section-title">Заявка #REQ-001</div>
+        <div class="row" style="justify-content: space-between;">
+          <div class="pill">Статус: На погодженні</div>
+          <div class="muted">Замовник: Іван Петренко, Механік</div>
+        </div>
+        <div class="grid" style="margin-top:10px;">
+          <div class="col-6">
+            <label>Назва позиції</label>
+            <div>Паливний фільтр</div>
+          </div>
+          <div class="col-6">
+            <label>Каталожний номер</label>
+            <div>ABC-12345</div>
+          </div>
+          <div class="col-12">
+            <label>Призначення</label>
+            <div>Для трактора X, техобслуговування</div>
+          </div>
+          <div class="col-6">
+            <label>Модель</label>
+            <div>Model X</div>
+          </div>
+          <div class="col-6">
+            <label>Серійний</label>
+            <div>SN-00001</div>
+          </div>
+          <div class="col-12 row" style="margin-top:10px; gap:8px;">
+            <button class="btn ok" onclick="demoSubmit('Погоджено (демо). Закупівельнику відправлено лист.')">Погодити</button>
+            <button class="btn danger" onclick="demoSubmit('Відхилено (демо).')">Відхилити</button>
+            <button class="btn warn" onclick="demoSubmit('Відкладено на 3 дні (демо). Автоматичне нагадування буде надіслано ІЯ.')">Відкласти на 3 дні</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Buyer proposals -->
+    <section id="view-buyer" class="view" style="display:none;">
+      <div class="card">
+        <div class="section-title">Пропозиції постачальників для заявки #REQ-001 (паливний фільтр)</div>
+        <div id="quotes-container" class="grid"></div>
+        <div class="row" style="margin-top:12px;">
+          <button class="btn primary" onclick="demoSubmit('Відправлено на погодження ІЯ (демо). Перейдіть на вкладку «Погодження пропозиції (ИЯ)».')">Надіслати на погодження ІЯ</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- IYA selects quote -->
+    <section id="view-iya-quote" class="view" style="display:none;">
+      <div class="card">
+        <div class="section-title">Погодження пропозиції (ІЯ) — Заявка #REQ-001</div>
+        <div>Оберіть одну з пропозицій по <strong>паливному фільтру</strong>:</div>
+        <div class="card" style="margin-top:10px;">
+          <div class="row">
+            <input type="radio" name="qpick" id="q1">
+            <label for="q1"><strong>ТОВ «АвтоПартс Плюс»</strong> — 1450 UAH, поставка 3 дні, оригінал, гарантія 12 міс.</label>
+          </div>
+        </div>
+        <div class="card" style="margin-top:10px;">
+          <div class="row">
+            <input type="radio" name="qpick" id="q2">
+            <label for="q2"><strong>ТОВ «МехСервіс»</strong> — 38 USD, поставка 5 днів, аналог, гарантія 6 міс.</label>
+          </div>
+        </div>
+        <div class="row" style="margin-top:12px;">
+          <button class="btn ok" onclick="demoSubmit('Пропозицію погоджено (демо). Посилання на оплату надіслано фіндиру.')">Погодити обрану пропозицію</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CFO view -->
+    <section id="view-cfo" class="view" style="display:none;">
+      <div class="card">
+        <div class="section-title">Оплата за обраною пропозицією</div>
+        <div class="grid">
+          <div class="col-6">
+            <label>Завантажити підтвердження оплати</label>
+            <input type="file" onchange="addFile(this, 'pay-files')" />
+            <div id="pay-files" class="file-list"></div>
+          </div>
+          <div class="col-6">
+            <label>Коментар</label>
+            <textarea placeholder="Номер платіжного доручення, дата..."></textarea>
+          </div>
+          <div class="col-12 row" style="margin-top:8px;">
+            <button class="btn ok" onclick="demoSubmit('Статус: Оплачено (демо). Сповіщення надіслано ІЯ, закупівельнику та замовнику.')">Позначити як оплачене</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © ТОВ «ГАЛВАПНО» — Прототип для узгодження дизайну та бізнес-процесу. Реальні дані не зберігаються.
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>
